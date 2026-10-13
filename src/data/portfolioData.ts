@@ -80,8 +80,46 @@ export const projects: Project[] = [
     featured: true
   },
   {
-    id: 'digital-ocean-uploader',
+    id: 'hinc',
     number: '.03',
+    title: 'hinc',
+    category: 'property operations & expo',
+    tagline: 'Multi-Sided Property Management & Real-Time Tenant Triage',
+    context: 'Home Information & Notification Center (Hinc) connecting tenants, property managers, and field technicians',
+    highlight: 'Built with React Native, Expo, and Supabase featuring sub-60s damage triage, 1-tap contractor dispatch, and digital building notice boards',
+    architectureDetails: [
+      'Multi-sided role-based mobile architecture (Tenants, Hausverwaltungen, and Contractors) built with React Native and Expo, enforcing granular Row-Level Security (RLS) on Supabase PostgreSQL.',
+      'Sub-60s damage reporting pipeline with in-app camera capture and hardware-accelerated image manipulation (Expo Image Manipulator) for rapid multi-photo defect triage.',
+      'Real-time incident lifecycle state machine (received → in review → technician dispatched → resolved) with instant bi-directional status synchronization across all parties.',
+      'Digital notice board (Schwarzes Brett) and encrypted document vault providing instant access to building bylaws and announcements, replacing paper flyers and fragmented emails.',
+      '1-tap technician dispatch engine matching specialized trade contractors with incident locations, tenant contact cards, and turn-by-turn route navigation.',
+      'Privacy-first foundation with zero advertising SDKs, zero user tracking, and sub-100ms local cache reads.'
+    ],
+    techStack: ['React Native', 'Expo', 'TypeScript', 'Supabase', 'PostgreSQL RLS', 'React Navigation', 'Reanimated', 'Expo Image'],
+    badges: [
+      { label: 'app store live', type: 'app-store', url: 'https://apps.apple.com/us/app/hinc-hausverwaltung/id6819059731' },
+      { label: 'expo & supabase', type: 'live' }
+    ],
+    metrics: [
+      { label: 'reporting time', value: '< 60s' },
+      { label: 'stakeholder loop', value: '3-sided ops' },
+      { label: 'privacy rating', value: '0 tracking' }
+    ],
+    appStoreUrl: 'https://apps.apple.com/us/app/hinc-hausverwaltung/id6819059731',
+    images: [
+      '/assets/images/hinc1.png',
+      '/assets/images/hinc2.png',
+      '/assets/images/hinc3.png',
+      '/assets/images/hinc4.png',
+      '/assets/images/hinc5.png',
+      '/assets/images/hinc6.png',
+      '/assets/images/hinc7.png'
+    ],
+    featured: true
+  },
+  {
+    id: 'digital-ocean-uploader',
+    number: '.04',
     title: 'digital_ocean_uploader',
     category: 'pure dart s3/spaces sdk',
     tagline: 'Lightweight Pure-Dart DigitalOcean Spaces REST SDK for Flutter',
@@ -110,7 +148,7 @@ export const projects: Project[] = [
   },
   {
     id: 'trailwire',
-    number: '.04',
+    number: '.05',
     title: 'trailwire',
     category: 'topographic gps core',
     tagline: 'Sub-Meter Topographic GPS Tracker & Offline Mesh',
@@ -140,7 +178,7 @@ export const projects: Project[] = [
   },
   {
     id: 'vido-vault',
-    number: '.05',
+    number: '.06',
     title: 'vido vault',
     category: 'secure enclave crypto',
     tagline: 'Non-Custodial Web3 Vault with MFA & Hardware Biometrics',
@@ -171,7 +209,7 @@ export const projects: Project[] = [
   },
   {
     id: 'swiftpaar',
-    number: '.06',
+    number: '.07',
     title: 'swiftpaar',
     category: 'langgraph port agent',
     tagline: 'Autonomous Port Clearance & Demurrage Minimization Agent',
@@ -202,7 +240,7 @@ export const projects: Project[] = [
   },
   {
     id: 'auraops',
-    number: '.07',
+    number: '.08',
     title: 'auraops',
     category: 'slack autonomous agent (no ui)',
     tagline: 'Autonomous Headless Slack Agent with Paystack, Supabase & Auth0',

@@ -160,7 +160,7 @@ export const ResumeModal: React.FC<ResumeModalProps> = ({ isOpen, onClose }) => 
                     <span className="text-ios-blue font-mono font-normal">2022 - Present</span>
                   </div>
                   <p className="mt-1.5 leading-relaxed">
-                    Shipped and maintained Papyr (AI subscription tracker) and Outside (120 FPS habit education app) serving 50,000+ active users globally with zero-downtime offline CRDT sync.
+                    Shipped and maintained Papyr (AI subscription tracker), Outside (120 FPS habit education app), and Hinc (React Native & Supabase property operations platform) serving active users globally with zero-downtime offline sync.
                   </p>
                 </div>
 

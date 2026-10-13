@@ -22,7 +22,7 @@ export const BragGallery: React.FC<BragGalleryProps> = ({
       <div className="gallery-head max-w-[var(--max-page)] mx-auto mb-10 sm:mb-16 grid grid-cols-1 md:grid-cols-[1fr_auto] gap-6 sm:gap-8 items-end">
         <div>
           <p className="gallery-eyebrow font-mono text-xs tracking-wider uppercase text-brag-accent mb-3">
-            seven production builds · cross-platform systems
+            eight production builds · cross-platform systems
           </p>
           <h2 className="gallery-title text-[clamp(34px,5.2vw,80px)] leading-[0.95] tracking-tight-brag font-bold m-0 lowercase max-w-[16ch]">
             what senior <em className="italic text-brag-accent not-italic">mobile</em> engineering looks like.
@@ -44,7 +44,7 @@ export const BragGallery: React.FC<BragGalleryProps> = ({
           />
         ))}
 
-        {/* 8th Card: The Brag Striped CTA Card */}
+        {/* 9th Card: The Brag Striped CTA Card */}
         <article className="card grid grid-rows-[auto_auto] gap-3 relative group">
           <div
             onClick={onOpenContact}
@@ -65,7 +65,7 @@ export const BragGallery: React.FC<BragGalleryProps> = ({
               <span className="font-mono text-[9px] text-brag-accent font-bold">HIRING</span>
             </button>
             <div className="cap-text flex items-baseline gap-2 flex-1 min-w-0">
-              <span className="num font-mono text-xs text-brag-accent font-bold">.08</span>
+              <span className="num font-mono text-xs text-brag-accent font-bold">.09</span>
               <h3 
                 onClick={onOpenContact}
                 className="card-name text-sm sm:text-base font-semibold tracking-tight text-brag-dark-ink lowercase cursor-pointer hover:text-brag-accent transition-colors truncate"

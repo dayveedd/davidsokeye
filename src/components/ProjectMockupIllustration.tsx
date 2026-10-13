@@ -14,7 +14,8 @@ import {
   TrendingDown,
   Lock,
   Zap,
-  Bot
+  Bot,
+  Building2
 } from 'lucide-react';
 
 interface ProjectMockupIllustrationProps {
@@ -23,6 +24,46 @@ interface ProjectMockupIllustrationProps {
 
 export const ProjectMockupIllustration: React.FC<ProjectMockupIllustrationProps> = ({ projectId }) => {
   switch (projectId) {
+    case 'hinc':
+      return (
+        <div className="w-full h-full min-h-[220px] bg-gradient-to-b from-surface to-background flex flex-col p-5 justify-between relative overflow-hidden select-none border-b border-border/70">
+          <div className="flex items-center justify-between z-10">
+            <div className="flex items-center gap-2">
+              <div className="w-7 h-7 rounded-lg bg-sky-500/20 border border-sky-500/40 flex items-center justify-center text-sky-400">
+                <Building2 className="w-4 h-4" />
+              </div>
+              <div>
+                <div className="text-xs font-bold text-text-primary">Hinc · Hausverwaltung</div>
+                <div className="text-[10px] text-text-secondary">3-Sided Property Operations</div>
+              </div>
+            </div>
+            <div className="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-[10px] font-mono text-emerald-400 font-medium flex items-center gap-1">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              App Store Live
+            </div>
+          </div>
+
+          <div className="my-2 p-2.5 rounded-lg bg-background/90 border border-border/80 font-mono text-[10px] space-y-1">
+            <div className="flex justify-between text-zinc-400">
+              <span>Tenant Triage:</span>
+              <span className="text-sky-400">&lt; 60s Damage Report</span>
+            </div>
+            <div className="flex justify-between text-zinc-400">
+              <span>Technician Dispatch:</span>
+              <span className="text-emerald-400">1-Tap Auto-Matched</span>
+            </div>
+            <div className="flex justify-between text-zinc-400">
+              <span>Notice Board:</span>
+              <span className="text-text-primary">Schwarzes Brett (Digital)</span>
+            </div>
+          </div>
+
+          <div className="flex items-center justify-between text-[10px] text-text-secondary font-mono pt-1">
+            <span>React Native · Expo · Supabase</span>
+            <span className="text-sky-400 font-semibold">Zero Ads & Tracking</span>
+          </div>
+        </div>
+      );
     case 'papyr':
       return (
         <div className="w-full h-full min-h-[220px] bg-gradient-to-b from-surface to-background flex flex-col p-5 justify-between relative overflow-hidden select-none border-b border-border/70">
