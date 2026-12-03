@@ -3,29 +3,35 @@
 @tailwind utilities;
 
 :root {
-  /* Cooler, toned-down, sophisticated palette */
-  /* Deep cool slate / midnight obsidian background */
-  --hero-bg: #141A26;
-  --hero-ink: #F8FAFC;
-  --hero-ink-soft: #94A3B8;
+  /* Brand Appart inspired warm editorial studio canvas */
+  --studio-bg: #F6F4EF;
+  --studio-surface: #EFECE5;
+  --studio-surface-elev: #FFFFFF;
+  --studio-ink: #16161A;
+  --studio-ink-muted: #8E8B84;
+  --studio-ink-soft: #5A5852;
+  --studio-border: rgba(22, 22, 26, 0.09);
+
+  /* Legacy tokens retained for compatibility */
+  --hero-bg: #F6F4EF;
+  --hero-ink: #16161A;
+  --hero-ink-soft: #64615B;
   --hero-tint: #FFFFFF;
-  --hero-accent: #38BDF8; /* Cool electric ice blue */
-  --hero-accent-dim: rgba(56, 189, 248, 0.15);
+  --hero-accent: #5B1EE6;
 
-  --dark-bg: #0B0E14;
-  --dark-bg-elev: #111622;
+  --dark-bg: #121216;
+  --dark-bg-elev: #1B1B22;
   --dark-ink: #F8FAFC;
-  --dark-ink-soft: #8B9BB4;
-  --dark-rule: #1E2638;
-  --dark-accent: #38BDF8; /* Cool cyan / ice blue */
-  --dark-accent-hover: #0EA5E9;
+  --dark-ink-soft: #9CA3AF;
+  --dark-rule: rgba(255, 255, 255, 0.1);
+  --dark-accent: #5B1EE6;
 
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 18px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 26px;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --max-page: 1440px;
+  --max-page: 1200px;
 }
 
 @layer base {
@@ -38,10 +44,9 @@
     padding: 0;
     width: 100%;
     min-height: 100%;
-    overflow-x: hidden;
-    background: var(--dark-bg);
-    color: var(--dark-ink);
-    font-family: 'Geist', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    background: var(--studio-bg);
+    color: var(--studio-ink);
+    font-family: 'Plus Jakarta Sans', 'Geist', ui-sans-serif, system-ui, -apple-system, sans-serif;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     touch-action: pan-y;
@@ -49,7 +54,6 @@
 
   #root {
     width: 100%;
-    overflow-x: hidden;
   }
 
   img, video {
@@ -69,41 +73,30 @@
   }
 }
 
-/* Scanline effect for video container */
-.scanline-overlay::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent 3px,
-    rgba(255, 255, 255, 0.03) 3px,
-    rgba(255, 255, 255, 0.03) 4px
-  );
-  pointer-events: none;
-  z-index: 2;
+/* 3D perspective stage for sticky stacked cards */
+.perspective-stage {
+  perspective: 1400px;
+  perspective-origin: 50% 45%;
 }
 
-/* Striped background pattern for CTA card */
-.striped-cta-bg {
-  background: #182232;
-  position: relative;
-  overflow: hidden;
+.preserve-3d {
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
 }
 
-.striped-cta-bg::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    -45deg,
-    transparent 0,
-    transparent 28px,
-    rgba(56, 189, 248, 0.05) 28px,
-    rgba(56, 189, 248, 0.05) 30px
-  );
-  pointer-events: none;
+/* Subtle paper grain overlay */
+.studio-grain {
+  background-image: radial-gradient(rgba(22, 22, 26, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Hide scrollbars cleanly for horizontal carousel */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 /* Custom scrollbar */
@@ -112,12 +105,12 @@
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: var(--dark-bg);
+  background: var(--studio-bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--dark-rule);
-  border-radius: 4px;
+  background: rgba(22, 22, 26, 0.18);
+  border-radius: 999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--dark-accent);
+  background: rgba(22, 22, 26, 0.38);
 }

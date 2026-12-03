@@ -7,6 +7,12 @@ export default {
   theme: {
     extend: {
       colors: {
+        'studio-bg': 'var(--studio-bg)',
+        'studio-surface': 'var(--studio-surface)',
+        'studio-elev': 'var(--studio-surface-elev)',
+        'studio-ink': 'var(--studio-ink)',
+        'studio-muted': 'var(--studio-ink-muted)',
+        'studio-soft': 'var(--studio-ink-soft)',
         'brag-hero': 'var(--hero-bg)',
         'brag-orange': 'var(--hero-bg)',
         'brag-ink': 'var(--hero-ink)',
@@ -21,17 +27,17 @@ export default {
         'hero-accent': 'var(--hero-accent)',
       },
       fontFamily: {
-        sans: ['Geist', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
+        sans: ['"Plus Jakarta Sans"', 'Geist', 'ui-sans-serif', 'system-ui', '-apple-system', 'sans-serif'],
         mono: ['"Geist Mono"', 'ui-monospace', 'monospace'],
       },
       letterSpacing: {
         'tighter-brag': '-0.04em',
-        'tight-brag': '-0.02em',
+        'tight-brag': '-0.025em',
       },
       borderRadius: {
-        'brag-sm': '6px',
-        'brag-md': '12px',
-        'brag-lg': '18px',
+        'brag-sm': '8px',
+        'brag-md': '16px',
+        'brag-lg': '26px',
       }
     },
   },

@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { BragHeader } from './components/BragHeader';
-import { BragCraftSection } from './components/BragCraftSection';
-import { BragGallery } from './components/BragGallery';
-import { BragPackageSection } from './components/BragPackageSection';
-import { BragOutro } from './components/BragOutro';
+import { StudioChrome } from './components/StudioChrome';
+import { StudioHero } from './components/StudioHero';
+import { StackedProjectShowcase } from './components/StackedProjectShowcase';
+import { TrustedAppsSection } from './components/TrustedAppsSection';
+import { StudioCraftAndPackage } from './components/StudioCraftAndPackage';
+import { StudioOutro } from './components/StudioOutro';
 import { BragProjectModal } from './components/BragProjectModal';
 import { BragContactModal } from './components/BragContactModal';
 import { projects } from './data/portfolioData';
@@ -14,35 +15,44 @@ export function App() {
   const [contactOpen, setContactOpen] = useState<boolean>(false);
 
   return (
-    <div className="min-h-screen bg-brag-hero text-brag-ink font-sans antialiased selection:bg-black selection:text-brag-accent w-full max-w-full overflow-x-hidden">
-      {/* 1. Hero with Big Typography, Video & Terminal Stack */}
-      <BragHeader onOpenContact={() => setContactOpen(true)} />
+    <div className="min-h-screen bg-[#F6F4EF] text-[#16161A] font-sans antialiased selection:bg-[#141418] selection:text-[#F6F4EF] w-full max-w-full">
+      {/* Persistent Brand Appart Viewport Chrome (Emblem, CTA, Left Dock, Bottom Action Pill, Clock) */}
+      <StudioChrome onOpenContact={() => setContactOpen(true)} />
 
-      <main className="w-full max-w-full overflow-x-hidden">
-        {/* 2. Dedicated Craft & Engineering Principles Section */}
-        <BragCraftSection />
+      {/* 1. Centered Porcelain Studio Hero + Hanging Gallery Wire Cards */}
+      <StudioHero
+        featuredCards={projects.slice(0, 4)}
+        onSelectProject={(project) => setSelectedProject(project)}
+        onOpenContact={() => setContactOpen(true)}
+      />
 
-        {/* 3. Gallery with 2-Column Dark Bento Grid & Striped CTA Card */}
-        <BragGallery
+      <main className="w-full max-w-full">
+        {/* 2. Signature 3D Sticky Stacked Cards (App-Theme Blended Backgrounds) */}
+        <StackedProjectShowcase
           projects={projects}
           onSelectProject={(project) => setSelectedProject(project)}
-          onOpenContact={() => setContactOpen(true)}
         />
 
-        {/* 4. Dedicated Open-Source Flutter Package Section */}
-        <BragPackageSection />
+        {/* 3. Fanned Tilted Cards Carousel ("Trusted & live +10 shipped apps") */}
+        <TrustedAppsSection
+          projects={projects}
+          onSelectProject={(project) => setSelectedProject(project)}
+        />
+
+        {/* 4. Engineering Craft Pillars + Open-Source Flutter Package */}
+        <StudioCraftAndPackage />
       </main>
 
-      {/* 5. Toned-Down Outro & Colophon */}
-      <BragOutro onOpenContact={() => setContactOpen(true)} />
+      {/* 5. Editorial Studio Outro & Colophon */}
+      <StudioOutro onOpenContact={() => setContactOpen(true)} />
 
-      {/* 6. Interactive Architecture & Multi-Screenshot Inspector Modal */}
+      {/* 6. Theme-Blended Multi-Screenshot Case Study Inspector Modal */}
       <BragProjectModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
       />
 
-      {/* 7. Quick Contact Drawer */}
+      {/* 7. Functional Contact Enquiry Modal */}
       <BragContactModal
         isOpen={contactOpen}
         onClose={() => setContactOpen(false)}
