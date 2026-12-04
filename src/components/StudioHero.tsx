@@ -1,12 +1,13 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDown, ArrowUpRight, Sparkles } from 'lucide-react';
+import { ArrowDown, ArrowUpRight, FileDown, Sparkles } from 'lucide-react';
 import { Project } from '../types/portfolio';
 
 interface StudioHeroProps {
   featuredCards: Project[];
   onSelectProject: (project: Project) => void;
   onOpenContact: () => void;
+  onOpenResume: () => void;
 }
 
 const HANG_CONFIG = [
@@ -20,6 +21,7 @@ export const StudioHero: React.FC<StudioHeroProps> = ({
   featuredCards,
   onSelectProject,
   onOpenContact,
+  onOpenResume,
 }) => {
   const hangingProjects = featuredCards.slice(0, 4);
 
@@ -94,8 +96,17 @@ export const StudioHero: React.FC<StudioHeroProps> = ({
 
             <button
               type="button"
-              onClick={onOpenContact}
+              onClick={onOpenResume}
               className="h-11 px-5 rounded-full bg-white hover:bg-[#F3F1FA] text-[#18181E] border border-[#18181E]/10 font-mono text-[11px] font-bold uppercase tracking-wider inline-flex items-center gap-2 transition-all hover:-translate-y-0.5 active:scale-95 shadow-[0_4px_16px_rgba(24,22,48,0.06)]"
+            >
+              <FileDown className="w-3.5 h-3.5 text-[#5B1EE6]" />
+              <span>Download Resume</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={onOpenContact}
+              className="h-11 px-5 rounded-full bg-white/75 hover:bg-white text-[#18181E] border border-[#18181E]/10 font-mono text-[11px] font-bold uppercase tracking-wider inline-flex items-center gap-2 transition-all hover:-translate-y-0.5 active:scale-95 shadow-[0_4px_16px_rgba(24,22,48,0.05)]"
             >
               <span>Start a Project</span>
               <ArrowUpRight className="w-3.5 h-3.5 text-[#867DC0]" />

@@ -1,12 +1,13 @@
 import React, { useState } from 'react';
-import { ArrowUp, Check, Copy, Github, Linkedin, Mail } from 'lucide-react';
+import { ArrowUp, Check, Copy, FileDown, Github, Linkedin, Mail } from 'lucide-react';
 import { developerProfile } from '../data/portfolioData';
 
 interface StudioOutroProps {
   onOpenContact: () => void;
+  onOpenResume: () => void;
 }
 
-export const StudioOutro: React.FC<StudioOutroProps> = ({ onOpenContact }) => {
+export const StudioOutro: React.FC<StudioOutroProps> = ({ onOpenContact, onOpenResume }) => {
   const [copied, setCopied] = useState(false);
 
   const copyEmail = () => {
@@ -57,6 +58,15 @@ export const StudioOutro: React.FC<StudioOutroProps> = ({ onOpenContact }) => {
             >
               <Mail className="w-4 h-4" />
               <span>Send Direct Enquiry</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={onOpenResume}
+              className="h-11 px-5 rounded-xl bg-white hover:bg-[#5B1EE6] hover:text-white text-[#16161A] border border-black/10 font-mono text-xs font-bold uppercase tracking-wider inline-flex items-center justify-center gap-2 transition-all shadow-sm active:scale-95"
+            >
+              <FileDown className="w-4 h-4" />
+              <span>Download Resume (PDF)</span>
             </button>
 
             <div className="grid grid-cols-2 gap-3">

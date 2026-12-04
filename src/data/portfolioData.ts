@@ -76,7 +76,7 @@ export const projects: Project[] = [
       'Distraction-free course lecture video player with structured playlist queueing, file size telemetry, and 1-tap peer-to-peer note sharing.',
       'Gamified campus contributor leaderboard ("This month" & "All time" podium) recognizing top students who share verified study materials.'
     ],
-    techStack: ['iOS', 'Offline PDF Caching', 'Video Playlists', '1-Tap Sharing', 'Campus Leaderboards', 'Course Search'],
+    techStack: ['Flutter', 'Dart', 'Native iOS (Swift · Liquid Glass)', 'Offline PDF Caching', 'Video Playlists', '1-Tap P2P Sharing'],
     badges: [
       { label: 'App Store Live', type: 'app-store', url: 'https://apps.apple.com/us/app/plix-notes/id6834827908' },
       { label: 'Offline Study', type: 'live' }

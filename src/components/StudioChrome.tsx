@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { motion, useScroll, useSpring } from 'framer-motion';
-import { Home, Layers, Sparkles, Package, Mail, ArrowUpRight } from 'lucide-react';
+import { Home, Layers, Sparkles, Package, Mail, ArrowUpRight, FileDown } from 'lucide-react';
 import { developerProfile } from '../data/portfolioData';
 
 interface StudioChromeProps {
   onOpenContact: () => void;
+  onOpenResume: () => void;
 }
 
 const NAV_ITEMS = [
@@ -14,7 +15,7 @@ const NAV_ITEMS = [
   { id: 'craft', label: 'Craft & SDK', icon: Package },
 ];
 
-export const StudioChrome: React.FC<StudioChromeProps> = ({ onOpenContact }) => {
+export const StudioChrome: React.FC<StudioChromeProps> = ({ onOpenContact, onOpenResume }) => {
   const [activeSection, setActiveSection] = useState<string>('home');
   const [localTime, setLocalTime] = useState<string>('');
   const { scrollYProgress } = useScroll();
@@ -79,8 +80,16 @@ export const StudioChrome: React.FC<StudioChromeProps> = ({ onOpenContact }) => 
           <span className="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-emerald-400 border-2 border-[#F6F4EF]" />
         </button>
 
-        {/* Top-Right CTA Button */}
+        {/* Top-Right CTA Buttons */}
         <div className="pointer-events-auto flex items-center gap-2">
+          <button
+            type="button"
+            onClick={onOpenResume}
+            className="inline-flex items-center gap-1.5 h-10 px-3.5 rounded-lg bg-[#EFECE5]/90 backdrop-blur-md border border-black/10 text-[#16161A] font-mono text-[11px] font-bold uppercase tracking-wider hover:bg-white transition-all shadow-sm active:scale-95"
+          >
+            <FileDown className="w-3.5 h-3.5 text-[#5B1EE6]" />
+            <span>Resume</span>
+          </button>
           <a
             href={developerProfile.githubUrl}
             target="_blank"
@@ -136,6 +145,18 @@ export const StudioChrome: React.FC<StudioChromeProps> = ({ onOpenContact }) => 
         })}
 
         <div className="h-px w-6 mx-auto bg-black/10 my-0.5" />
+
+        <button
+          type="button"
+          onClick={onOpenResume}
+          aria-label="Download Resume"
+          className="group relative w-10 h-10 rounded-xl flex items-center justify-center text-[#7C7972] hover:text-white hover:bg-[#5B1EE6] transition-all"
+        >
+          <FileDown className="w-[18px] h-[18px]" strokeWidth={2.1} />
+          <span className="pointer-events-none absolute left-14 whitespace-nowrap px-2.5 py-1 rounded-md bg-[#141418] text-white font-mono text-[10px] uppercase tracking-wider opacity-0 translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all shadow-lg">
+            Resume PDF
+          </span>
+        </button>
 
         <button
           type="button"
